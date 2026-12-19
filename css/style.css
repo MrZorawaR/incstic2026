@@ -1728,3 +1728,104 @@ footer p {
     transform: none;
   }
 }
+
+/* ===== Header layout: left logos, centred title, right logos ===== */
+.nav .nav-row-brand {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr);
+  align-items: center;
+  column-gap: 16px;
+}
+
+.head-logos {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  min-width: 0;
+}
+
+.head-left { justify-content: flex-start; }
+.head-right { justify-content: flex-end; }
+
+.head-logos a {
+  display: flex;
+  min-width: 0;
+}
+
+.head-logos img {
+  height: 46px;
+  width: auto;
+  max-width: 100%;
+  min-width: 0;
+  object-fit: contain;
+}
+
+.nav .brand-text,
+.mobile-menu .brand-text {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  white-space: nowrap;
+}
+
+.mobile-menu-top {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  gap: 10px 12px;
+  position: relative;
+}
+
+.mobile-menu-top .brand-text {
+  grid-column: 1 / -1;
+  min-height: 40px;
+  justify-content: center;
+}
+
+.mobile-menu-top .burger {
+  display: flex;
+  position: absolute;
+  right: 0;
+  bottom: 0;
+}
+
+/* Tablet: room on both sides keeps the title truly centred */
+@media (max-width: 980px) {
+  .nav .nav-row-brand {
+    padding: 0 48px 12px;
+  }
+}
+
+/* Phone: logos on top (left and right), title centred below */
+@media (max-width: 600px) {
+  .nav {
+    padding: 10px 14px 0;
+  }
+
+  .nav .nav-row-brand {
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+    gap: 8px 12px;
+    padding: 0 0 10px;
+  }
+
+  .head-logos {
+    gap: 8px;
+  }
+
+  .head-logos img {
+    height: 32px;
+  }
+
+  .nav .nav-row-brand .brand-text {
+    grid-column: 1 / -1;
+    grid-row: 2;
+    min-height: 40px;
+    justify-content: center;
+  }
+
+  .nav .nav-row-brand .burger {
+    top: auto;
+    bottom: 10px;
+    transform: none;
+  }
+}
